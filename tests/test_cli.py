@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
@@ -23,6 +24,17 @@ def test_cli_prints_summary_counts(capsys):
     assert "INFO: 2" in captured.out
     assert "WARNING: 2" in captured.out
     assert "ERROR: 2" in captured.out
+
+
+def test_cli_with_json_outputs_valid_json_counts(capsys):
+    exit_code = run([str(FIXTURES_DIR / "sample.log"), "--json"])
+    captured = capsys.readouterr()
+
+    assert exit_code == 0
+
+    data = json.loads(captured.out)
+
+    assert data == {"INFO": 2, "WARNING": 2, "ERROR": 2}
 
 
 def test_cli_with_level_filters_output(capsys):
