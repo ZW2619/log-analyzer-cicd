@@ -1,0 +1,6 @@
+2026-08-17 10:00:00 INFO Application started
+2026-08-17 10:00:05 WARNING Disk usage above 80%
+2026-08-17 10:00:10 ERROR Failed to connect to database
+2026-08-17 10:00:15 INFO Request processed successfully
+2026-08-17 10:00:20 ERROR Unhandled exception in worker
+2026-08-17 10:00:25 WARNING Retry attempt 3
